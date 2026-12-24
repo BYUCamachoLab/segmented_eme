@@ -221,3 +221,6 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Raw EME runs and FDTD/MPB outputs (large; reduced results go in data/)
+runs/

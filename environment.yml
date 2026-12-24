@@ -1,0 +1,15 @@
+# The EME solver, its runs and the analysis:  mamba env create -f environment.yml; mamba activate segmented-eme
+# (the MPB and Meep references in references/ need their own environment with pymeep; see the README).
+name: segmented-eme
+channels:
+  - conda-forge
+dependencies:
+  - python=3.13
+  - numpy
+  - scipy
+  - shapely>=2
+  - pydiso>=0.3       # Intel MKL PARDISO: the default sparse factorization (x86-64)
+  - mpi4py            # multi-node runs (python -m tfln_bend.run_bend --mpi under mpirun)
+  - mpich
+  - matplotlib        # analysis/ and figures/
+  - pytest

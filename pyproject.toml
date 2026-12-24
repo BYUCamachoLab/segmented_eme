@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "segmented_eme"
+version = "0.1.0"
+description = "Eigenmode expansion for bent, anisotropic waveguides on an open finite-difference mode solver"
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.10"
+# pydiso wraps Intel MKL's PARDISO, the default sparse factorization (x86-64 only; elsewhere the solver falls back to
+# SciPy's SuperLU with a warning).
+dependencies = ["numpy", "scipy", "shapely>=2",
+                "pydiso>=0.3; platform_machine == 'x86_64' or platform_machine == 'AMD64'"]
+
+[project.optional-dependencies]
+# matplotlib for the analysis and figures; mpi4py for multi-node runs (run_bend --mpi); the MPB and Meep references
+# need pymeep (conda-forge or PyPI) and gdsfactory.
+analysis = ["matplotlib"]
+mpi = ["mpi4py"]
+test = ["pytest"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
